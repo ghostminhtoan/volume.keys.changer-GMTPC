@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Volume Keys Changer - GMTPC</string>
+    <string name="accessibility_service_label">Volume Keys Changer Service</string>
+    <string name="accessibility_service_description">Intercepts hardware volume button presses (single, long, double, and screen-off) to run your customized shortcuts and system actions.</string>
+    <string name="fg_channel_name">Screen OFF Volume Listener</string>
+    <string name="fg_notification_title">Volume Keys Changer Active</string>
+    <string name="fg_notification_text">Listening for volume keys while screen is off.</string>
+</resources>

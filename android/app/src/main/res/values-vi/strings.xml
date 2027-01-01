@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Volume Keys Changer - GMTPC</string>
+    <string name="accessibility_service_label">Dịch vụ Volume Keys Changer</string>
+    <string name="accessibility_service_description">Bắt thao tác phím âm lượng cứng (nhấn đơn, nhấn giữ, nhấn đúp và khi tắt màn hình) để thực thi hành động tùy chỉnh của bạn.</string>
+    <string name="fg_channel_name">Lắng nghe phím âm lượng khi tắt màn hình</string>
+    <string name="fg_notification_title">Volume Keys Changer đang chạy</string>
+    <string name="fg_notification_text">Đang lắng nghe phím âm lượng khi màn hình tắt.</string>
+</resources>
