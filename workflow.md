@@ -27,6 +27,11 @@ cd android; .\gradlew.bat testDebugUnitTest --quiet; cd ..
 flutter build apk --release
 ```
 
-## 5. Git Policy
+## 5. Git & Beta Release Policy
+- Repo: `https://github.com/ghostminhtoan/volume.keys.changer-GMTPC`
+- Git User: `GMTPC` | Git Email: `ghostminhtoan@gmail.com`
+- Release Beta Tag: `beta-flutter` (Title: `beta flutter`), Asset: `Volume-Keys-Changer-GMTPC.apk`.
+- Build: [build.bat](build.bat) → chạy analyze, flutter test, Kotlin JUnit test, build APK release, copy ra `publish\Volume-Keys-Changer-GMTPC.apk`.
+- Upload Beta: [upload beta.bat](upload%20beta.bat) → gọi `scripts\upload_beta_s3.ps1` (Edge S3 speed trace > 7 Mbps, retry tối đa 20 lần).
 - Chỉ stage đích danh các file thay đổi (cấm `git add .` / `git add -A`).
 - Chỉ commit local; chỉ push GitHub khi người dùng yêu cầu rõ ràng.

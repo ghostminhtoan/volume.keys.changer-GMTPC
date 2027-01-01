@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/app_strings.dart';
 import '../models/app_config.dart';
+import '../services/beta_updater.dart';
 import '../services/native_bridge.dart';
 
 class AppController extends ChangeNotifier {
@@ -18,6 +19,9 @@ class AppController extends ChangeNotifier {
   bool _isLoading = true;
   String? _loadError;
   int _pausedRemainingSec = 0;
+  bool _isUpdatingBeta = false;
+  double _updateProgress = 0.0;
+  String? _updateDetail;
 
   final StreamController<String> _messages =
       StreamController<String>.broadcast();
@@ -27,6 +31,9 @@ class AppController extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get loadError => _loadError;
   int get pausedRemainingSec => _pausedRemainingSec;
+  bool get isUpdatingBeta => _isUpdatingBeta;
+  double get updateProgress => _updateProgress;
+  String? get updateDetail => _updateDetail;
   AppStrings get strings => AppStrings(_config.locale);
   Stream<String> get messages => _messages.stream;
 
@@ -189,6 +196,32 @@ class AppController extends ChangeNotifier {
       return await _bridge.pickShortcut();
     } on MissingPluginException {
       return null;
+    }
+  }
+
+  Future<void> startBetaUpdate() async {
+    if (_isUpdatingBeta) return;
+    _isUpdatingBeta = true;
+    _updateProgress = 0.05;
+    _updateDetail = strings.isVi ? 'Đang kiểm tra...' : 'Checking...';
+    notifyListeners();
+
+    final err = await BetaUpdater.downloadAndInstallUpdate(
+      bridge: _bridge,
+      isVi: strings.isVi,
+      onProgress: (progress, detail) {
+        _updateProgress = progress;
+        _updateDetail = detail;
+        notifyListeners();
+      },
+    );
+
+    _isUpdatingBeta = false;
+    _updateDetail = null;
+    notifyListeners();
+
+    if (err != null) {
+      _messages.add(strings.updateBetaFailed(err));
     }
   }
 

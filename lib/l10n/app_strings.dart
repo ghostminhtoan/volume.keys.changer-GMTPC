@@ -52,6 +52,12 @@ class AppStrings {
       : 'All Volume Up/Down mappings and vibration settings will be restored.';
   String get resetDone =>
       isVi ? 'Đã khôi phục mặc định.' : 'Settings reset to default.';
+  String get updateBeta => isVi ? 'Cập nhật Beta' : 'Update Beta';
+  String get updateBetaTooltip => isVi
+      ? 'Tải và cài đặt bản beta mới nhất từ GitHub Release (beta-flutter)'
+      : 'Download and install latest beta APK from GitHub Release (beta-flutter)';
+  String updateBetaFailed(String err) =>
+      isVi ? 'Cập nhật beta thất bại: $err' : 'Beta update failed: $err';
 
   String get chooseAction => isVi ? 'Chọn hành động' : 'Choose Action';
   String get cancel => isVi ? 'HỦY' : 'CANCEL';

@@ -63,6 +63,7 @@ void main() {
     expect(find.text('Volume Up Actions'), findsOneWidget);
     expect(find.text('Volume Down Actions'), findsOneWidget);
     expect(find.text('Haptic & Vibration'), findsOneWidget);
+    expect(find.text('Update Beta'), findsOneWidget);
     expect(find.text('Reset to Default'), findsOneWidget);
 
     // Switch language to VI
@@ -71,6 +72,7 @@ void main() {
 
     expect(find.text('Bỏ qua hộp thoại âm lượng'), findsOneWidget);
     expect(find.text('Hành động phím Tăng âm'), findsOneWidget);
+    expect(find.text('Cập nhật Beta'), findsOneWidget);
     expect(find.text('Khôi phục mặc định'), findsOneWidget);
 
     // Open Choose Action sheet on Volume Up -> Single Press

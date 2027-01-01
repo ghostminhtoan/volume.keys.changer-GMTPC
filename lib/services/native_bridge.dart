@@ -65,4 +65,10 @@ class NativeBridge {
     if (uri == null || uri.isEmpty) return null;
     return ShortcutResult(uri: uri, label: label);
   }
+
+  Future<String?> getCacheDir() =>
+      _method.invokeMethod<String>('getCacheDir');
+
+  Future<String?> installApk(String path) =>
+      _method.invokeMethod<String>('installApk', {'path': path});
 }

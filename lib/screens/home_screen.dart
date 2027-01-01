@@ -309,7 +309,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                       // Haptic & Vibration Card
                                       _buildHapticCard(ctrl, s),
                                       const SizedBox(height: 16),
-                                      // Reset to Default outlined gradient button
+                                      // Update Beta + Reset to Default footer
+                                      _buildUpdateBetaButton(ctrl, s),
+                                      const SizedBox(height: 10),
                                       _buildResetButton(s),
                                     ],
                                   ),
@@ -530,6 +532,80 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildUpdateBetaButton(AppController ctrl, AppStrings s) {
+    final updating = ctrl.isUpdatingBeta;
+    return Tooltip(
+      message: s.updateBetaTooltip,
+      child: GestureDetector(
+        onTap: updating ? null : ctrl.startBetaUpdate,
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          decoration: BoxDecoration(
+            gradient: updating ? null : AppColors.accentGradient,
+            color: updating ? AppColors.cardElevated : null,
+            borderRadius: BorderRadius.circular(14),
+            border: updating ? Border.all(color: AppColors.cyan) : null,
+            boxShadow: updating
+                ? null
+                : [
+                    BoxShadow(
+                      color: AppColors.violet.withValues(alpha: 0.28),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    updating
+                        ? Icons.downloading_rounded
+                        : Icons.system_update_alt_rounded,
+                    size: 18,
+                    color: Colors.white,
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      updating
+                          ? (ctrl.updateDetail ?? s.updateBeta)
+                          : s.updateBeta,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              if (updating) ...[
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: ctrl.updateProgress.clamp(0.0, 1.0),
+                    minHeight: 4,
+                    backgroundColor: const Color(0xFF283244),
+                    valueColor:
+                        const AlwaysStoppedAnimation<Color>(AppColors.cyan),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
